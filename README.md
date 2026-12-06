@@ -39,8 +39,8 @@ If Ghostty was opened before the link existed, it made a starter file at
 `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` (comments
 only). Delete it so `Cmd ,` opens the file in this repo. Then quit and reopen
 Ghostty. The font is *JetBrainsMono Orion* in its SemiBold weight, so text isn't
-thin on non-Retina screens (see Orion file icons below; the build makes every
-weight). Without it Ghostty falls back to its own font.
+thin on non-Retina screens. Install it from `fonts/` first (see Orion file icons
+below). Without it Ghostty falls back to its own font.
 
 ### Kali-style zsh prompt (optional)
 
@@ -86,10 +86,22 @@ xcode-select --install   # C compiler, needed to build treesitter parsers
 
 `ORION_ICONS = true` in `init.lua` swaps the Nerd Font icons for the Orion
 IDE's icon set (`lua/orion_icons`). They live in a patched font, **JetBrainsMono
-Orion**, that isn't in this repo. Build and install it with
-`sh tools/orion-icons/build.sh` (needs the font above and the Orion repo at
-`~/Documents/Amphion/orion`), then set your terminal's font to *JetBrainsMono
-Orion*. Without it, set `ORION_ICONS = false` or the icons show as boxes.
+Orion**, which is ready-made in `fonts/` (every weight, Regular through
+SemiBold). Install it on a new Mac with:
+
+```sh
+cp ~/.config/nvim/fonts/*.ttf ~/Library/Fonts/
+```
+
+then set your terminal's font to *JetBrainsMono Orion* (the Ghostty config
+already does). Without it, set `ORION_ICONS = false` or the icons show as boxes.
+
+The font is JetBrains Mono NL Nerd Font with the icons added, under the SIL Open
+Font License (`fonts/OFL.txt`); the icon artwork's MIT notice is in
+`fonts/ICONS-LICENSE.txt`. To change the icons, rebuild with
+`sh tools/orion-icons/build.sh` (needs the Nerd Font above and the Orion repo),
+which also updates `fonts/`. Each committed rebuild adds about 22 MB to the
+repo's history, so only commit the fonts when the icons really changed.
 
 Optional formatters for format-on-save (without them it falls back to the LSP formatter):
 
