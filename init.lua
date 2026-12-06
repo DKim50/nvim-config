@@ -49,19 +49,23 @@ opt.splitright = true         -- vertical splits open to the right
 opt.splitbelow = true         -- horizontal splits open below
 opt.wrap = false
 opt.cursorline = true         -- highlight the line you're on
--- Block cursor in insert mode too (Neovim's default is a thin line there).
--- In insert mode the block is a light baby blue (InsertCursor below) so you
--- can tell the modes apart; normal mode keeps the terminal's white block.
+-- Block cursor in insert mode too (Neovim's default is a thin line there),
+-- the same white box as normal mode.
 -- Replace mode (r, R) keeps its underline; the terminal keeps a blinking block.
-opt.guicursor = "n-v-c-sm:block,i-ci-ve:block-InsertCursor,r-cr-o:hor20,t:block-blinkon500-blinkoff500-TermCursor"
--- The insert cursor's color. Bluer: "#94c8ff". Lighter: "#bcdcff".
-local INSERT_CURSOR = "#a8d4ff"
-local function insert_cursor_color()
-  vim.api.nvim_set_hl(0, "InsertCursor", { fg = "#141414", bg = INSERT_CURSOR })
+-- To color the insert box instead, set INSERT_CURSOR to a color, for example
+-- "#a8d4ff" (light blue) or "#bcdcff" (lighter blue).
+local INSERT_CURSOR = nil
+if INSERT_CURSOR then
+  opt.guicursor = "n-v-c-sm:block,i-ci-ve:block-InsertCursor,r-cr-o:hor20,t:block-blinkon500-blinkoff500-TermCursor"
+  local function insert_cursor_color()
+    vim.api.nvim_set_hl(0, "InsertCursor", { fg = "#141414", bg = INSERT_CURSOR })
+  end
+  insert_cursor_color()
+  -- Color schemes clear all colors when they load, so set it again after each
+  vim.api.nvim_create_autocmd("ColorScheme", { callback = insert_cursor_color })
+else
+  opt.guicursor = "n-v-c-sm-i-ci-ve:block,r-cr-o:hor20,t:block-blinkon500-blinkoff500-TermCursor"
 end
-insert_cursor_color()
--- Color schemes clear all colors when they load, so set it again after each
-vim.api.nvim_create_autocmd("ColorScheme", { callback = insert_cursor_color })
 opt.updatetime = 250          -- faster diagnostics / git signs
 opt.mouse = "a"               -- mouse works if you want it
 
