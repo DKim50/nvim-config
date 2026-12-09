@@ -845,6 +845,11 @@ require("lazy").setup({
         shade_terminals = false,  -- no darker box: Terminal's own background (and image) shows
       })
 
+      -- Esc twice leaves terminal mode, to scroll, search or yank like a normal
+      -- buffer; press i to type again. (Neovim's own Ctrl-\ Ctrl-n can't be used:
+      -- Ctrl-\ toggles this terminal.) One Esc still reaches programs inside.
+      vim.keymap.set("t", "<Esc><Esc>", [[<C-\><C-n>]], { desc = "Leave terminal mode" })
+
       -- Programs in the terminal (ls, git, python errors...) use the same 16
       -- colors as plain Terminal.app (Basic profile), not the theme's.
       -- Only the terminal changes; the editor keeps its theme.
