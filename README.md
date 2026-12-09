@@ -3,7 +3,8 @@
 My Neovim setup: a single-file `init.lua` using [lazy.nvim](https://github.com/folke/lazy.nvim).
 Plugins install themselves on first launch, pinned to the versions in `lazy-lock.json`.
 It also holds my [Ghostty](https://ghostty.org) terminal config (`ghostty/`) and a Kali
-Linux style zsh prompt (`zsh/`).
+Linux style zsh prompt (`zsh/`), and my [tmux](https://github.com/tmux/tmux) config
+(`tmux/`).
 
 ## Install on a new machine
 
@@ -60,6 +61,21 @@ ln -s ~/.config/nvim/zsh/kali.zsh-theme ~/.oh-my-zsh/custom/themes/kali.zsh-them
 
 then set `ZSH_THEME="kali"` in `~/.zshrc` and open a new tab. `~/.zshrc` itself
 stays out of this repo, since it holds private keys.
+
+### tmux (optional)
+
+`tmux/tmux.conf` started as Omarchy's tmux config: prefix Ctrl-Space (Ctrl-b
+also works), vi copy mode, the status bar at the top. The top left reads
+`Tmux - <session name>`. Link it into the place tmux looks (move any existing
+`~/.config/tmux/tmux.conf` or `~/.tmux.conf` out of the way first):
+
+```sh
+mkdir -p ~/.config/tmux
+ln -s ~/.config/nvim/tmux/tmux.conf ~/.config/tmux/tmux.conf
+```
+
+Reload a running tmux with prefix then `q`. Prefix then `?` lists the keys using
+an Omarchy command, so it only works on Omarchy.
 
 ## Requirements
 
